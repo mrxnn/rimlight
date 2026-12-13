@@ -24,7 +24,12 @@ You never run Rimlight by hand. You talk to your agent.
 
 - A Mac on macOS 26, with Xcode 26
 - Claude Code or Codex
-- Codex signed in to a ChatGPT plan, for the images
+- An image model: Codex signed in with your ChatGPT account, or your own
+  [OpenAI or OpenRouter key](docs/REFERENCE.md#image-models)
+
+The command and the skill are free and open source, and Rimlight has no
+account to sign up for. The images come from the model you pick, on your
+ChatGPT plan or your API key.
 
 <br>
 
@@ -44,8 +49,9 @@ Then start a new session, so the agent loads the skill.
 <br>
 
 1. Build and install. `self-install` also installs the skill for Claude
-   Code, and for Codex when `~/.codex` exists. The clone can be deleted
-   after.
+   Code, and for Codex when `~/.codex` exists. When the skill came from the
+   Claude Code plugin, run `self-install --no-skill` instead, so it isn't
+   installed twice. The clone can be deleted after.
 
    ```sh
    git clone https://github.com/mrxnn/rimlight.git
@@ -71,6 +77,22 @@ Then start a new session, so the agent loads the skill.
 4. Tell the user to start a new agent session.
 
 </details>
+
+You can also add the skill on its own, from the skills CLI or as a Claude
+Code plugin:
+
+```sh
+npx skills add mrxnn/rimlight
+```
+
+```text
+/plugin install rimlight --marketplace mrxnn/rimlight
+```
+
+The plugin line needs Claude Code 2.1.275 or later. On older versions, run
+`/plugin marketplace add mrxnn/rimlight`, then `/plugin install rimlight@rimlight`.
+Either way the skill arrives without the `rimlight` command. The first time
+your agent uses the skill, it installs the command with the steps above.
 
 <br>
 
