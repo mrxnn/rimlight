@@ -1,0 +1,17 @@
+{
+  "name": "rimlight",
+  "owner": {
+    "name": "Mayura Ramanayaka",
+    "url": "https://github.com/mrxnn"
+  },
+  "metadata": {
+    "description": "Rimlight, app icons for Apple platforms designed by your coding agent."
+  },
+  "plugins": [
+    {
+      "name": "rimlight",
+      "source": "./",
+      "description": "Design app icons for Apple platforms from your coding agent, and build them into Icon Composer .icon files."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "rimlight",
+  "description": "Design app icons for Apple platforms from your coding agent. The agent pitches ideas and writes the prompts, Rimlight renders each icon with an image model, fits it to Apple's icon shape, and builds your pick into an Icon Composer .icon file with Dark, Clear and Tinted versions. Needs macOS 26 and the rimlight command, which the skill installs on first use.",
+  "author": {
+    "name": "Mayura Ramanayaka",
+    "url": "https://github.com/mrxnn"
+  },
+  "homepage": "https://rimlightapp.com",
+  "repository": "https://github.com/mrxnn/rimlight",
+  "license": "Apache-2.0",
+  "keywords": ["app-icon", "icon-composer", "macos", "ios", "design", "image-generation", "skills"]
+}
