@@ -29,12 +29,16 @@ public enum SkillHarness: String, CaseIterable, Sendable {
     /// What an install that names no harness writes for: Claude Code always, as before Codex
     /// had a copy, and Codex when its home folder exists, so a Mac without Codex gets no
     /// `~/.codex`. Not Codex when its skill folder is Claude Code's through a link.
-    public static func defaults(environment: [String: String] = ProcessInfo.processInfo.environment) -> [SkillHarness] {
+    public static func defaults(
+        environment: [String: String] = ProcessInfo.processInfo.environment,
+        claudeSkillsDir: URL = SkillText.defaultSkillsDir
+    ) -> [SkillHarness] {
         var isDirectory: ObjCBool = false
         let home = CodexImageGen.codexHome(environment: environment).path
         let codex =
             FileManager.default.fileExists(atPath: home, isDirectory: &isDirectory) && isDirectory.boolValue
-            && !isClaudeFolder(SkillHarness.codex.defaultSkillsDir(environment: environment))
+            && !isClaudeFolder(
+                SkillHarness.codex.defaultSkillsDir(environment: environment), claudeSkillsDir: claudeSkillsDir)
         return codex ? [.claude, .codex] : [.claude]
     }
 

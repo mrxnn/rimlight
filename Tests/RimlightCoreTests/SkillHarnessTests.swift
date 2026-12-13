@@ -96,11 +96,12 @@ import Testing
                 withDestinationURL: claude.appending(path: SkillText.skillName))
             #expect(SkillHarness.isClaudeFolder(linkedSkill, claudeSkillsDir: claude))
 
-            // Codex's home is set up, but its skills folder is Claude Code's.
+            // Codex's home is set up, but its skills folder is Claude Code's. The temp folder
+            // stands in for ~/.claude/skills, which a CI runner doesn't have.
             let home = dir.appending(path: "codex-home", directoryHint: .isDirectory)
             try fm.createDirectory(at: home, withIntermediateDirectories: true)
-            try fm.createSymbolicLink(at: home.appending(path: "skills"), withDestinationURL: SkillText.defaultSkillsDir)
-            #expect(SkillHarness.defaults(environment: ["CODEX_HOME": home.path]) == [.claude])
+            try fm.createSymbolicLink(at: home.appending(path: "skills"), withDestinationURL: claude)
+            #expect(SkillHarness.defaults(environment: ["CODEX_HOME": home.path], claudeSkillsDir: claude) == [.claude])
         }
     }
 
