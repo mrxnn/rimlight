@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.10, unreleased
+
+- The skill says what to do when the `rimlight` command is missing. Skill
+  directories (`npx skills add`, SkillsMP) and plugin installs copy only
+  `skills/rimlight/`, so an agent there used to fail on its first command.
+  It now tells the user and installs the command from the README, with
+  `--no-skill` when the skill came from a plugin.
+
 ## 0.8.9, unreleased
 
 - Listing a provider's models needs no key. `ImageModels.list` drops its key

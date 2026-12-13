@@ -14,6 +14,12 @@ bookkeeping. You never write files under `.rimlight/` yourself.
 
 The command is `rimlight`. Call it as `rimlight` below.
 
+If the command is not found, this skill was installed without it, from a
+skill directory or a plugin. Tell the user, then install it by the steps for
+the agent in https://github.com/mrxnn/rimlight#install. When this skill came
+from a Claude Code plugin, run `self-install --no-skill`, so the skill is not
+installed twice.
+
 ## The command
 
 ```
